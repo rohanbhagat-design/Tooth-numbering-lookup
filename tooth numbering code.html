@@ -1,0 +1,150 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;title&gt;Tooth Numbering Map&lt;/title&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">body{</p>
+<p class="p1">font-family:Arial;</p>
+<p class="p1">text-align:center;</p>
+<p class="p1">margin-top:40px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.grid{</p>
+<p class="p1">display:grid;</p>
+<p class="p1">grid-template-columns:repeat(16,40px);</p>
+<p class="p1">gap:6px;</p>
+<p class="p1">justify-content:center;</p>
+<p class="p1">margin:20px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.tooth{</p>
+<p class="p1">border:1px solid #444;</p>
+<p class="p1">padding:10px;</p>
+<p class="p1">cursor:pointer;</p>
+<p class="p1">background:#f5f5f5;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.tooth:hover{</p>
+<p class="p1">background:#d9f2ff;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">#result{</p>
+<p class="p1">margin-top:30px;</p>
+<p class="p1">font-size:22px;</p>
+<p class="p1">font-weight:bold;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;h2&gt;Clickable Tooth Map&lt;/h2&gt;</p>
+<p class="p1">&lt;p&gt;Click any tooth to see Palmer and Universal numbering&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="grid" id="upper"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div class="grid" id="lower"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="result"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">const toothNames={</p>
+<p class="p1">1:"Central Incisor",</p>
+<p class="p1">2:"Lateral Incisor",</p>
+<p class="p1">3:"Canine",</p>
+<p class="p1">4:"First Premolar",</p>
+<p class="p1">5:"Second Premolar",</p>
+<p class="p1">6:"First Molar",</p>
+<p class="p1">7:"Second Molar",</p>
+<p class="p1">8:"Third Molar"</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">function palmerToUniversal(q,n){</p>
+<p class="p1">if(q==="UR") return 9-n;</p>
+<p class="p1">if(q==="UL") return 8+n;</p>
+<p class="p1">if(q==="LL") return 25-n;</p>
+<p class="p1">if(q==="LR") return 24+n;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function showTooth(q,n){</p>
+<p class="p2"><br></p>
+<p class="p1">let uni=palmerToUniversal(q,n);</p>
+<p class="p2"><br></p>
+<p class="p1">let quadNames={</p>
+<p class="p1">UR:"Upper Right",</p>
+<p class="p1">UL:"Upper Left",</p>
+<p class="p1">LL:"Lower Left",</p>
+<p class="p1">LR:"Lower Right"</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("result").innerHTML=</p>
+<p class="p1">"Universal #"+uni+"&lt;br&gt;"+</p>
+<p class="p1">"Palmer "+q+n+"&lt;br&gt;"+</p>
+<p class="p1">quadNames[q]+" "+toothNames[n];</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function build(){</p>
+<p class="p2"><br></p>
+<p class="p1">let upper=document.getElementById("upper");</p>
+<p class="p1">let lower=document.getElementById("lower");</p>
+<p class="p2"><br></p>
+<p class="p1">for(let i=8;i&gt;=1;i--){</p>
+<p class="p1">let t=document.createElement("div");</p>
+<p class="p1">t.className="tooth";</p>
+<p class="p1">t.innerText=i;</p>
+<p class="p1">t.onclick=()=&gt;showTooth("UR",i);</p>
+<p class="p1">upper.appendChild(t);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">for(let i=1;i&lt;=8;i++){</p>
+<p class="p1">let t=document.createElement("div");</p>
+<p class="p1">t.className="tooth";</p>
+<p class="p1">t.innerText=i;</p>
+<p class="p1">t.onclick=()=&gt;showTooth("UL",i);</p>
+<p class="p1">upper.appendChild(t);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">for(let i=8;i&gt;=1;i--){</p>
+<p class="p1">let t=document.createElement("div");</p>
+<p class="p1">t.className="tooth";</p>
+<p class="p1">t.innerText=i;</p>
+<p class="p1">t.onclick=()=&gt;showTooth("LL",i);</p>
+<p class="p1">lower.appendChild(t);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">for(let i=1;i&lt;=8;i++){</p>
+<p class="p1">let t=document.createElement("div");</p>
+<p class="p1">t.className="tooth";</p>
+<p class="p1">t.innerText=i;</p>
+<p class="p1">t.onclick=()=&gt;showTooth("LR",i);</p>
+<p class="p1">lower.appendChild(t);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">build();</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
